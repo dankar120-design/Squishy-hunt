@@ -14,4 +14,9 @@
     <kärna>När sista paketen anländer 17-22 aug behöver DK bara aktivera Del 2 i hunts.json och göra git commit för att låsa upp Del 2 automatiskt i deras appar.</kärna>
     <motivering>Eliminerar spoiler-risken och fungerar klanderfritt utan backend-server på GitHub Pages.</motivering>
   </record>
+  <record id="004" kategori="Deployment">
+    <beslut>Git repo initierat och pushad till main på GitHub (https://github.com/dankar120-design/Squishy-hunt.git).</beslut>
+    <kärna>Initierat git, skapat main-branch, kopplat remote origin och pushat alla källkodsfiler.</kärna>
+    <motivering>Automatiserar publiceringen till GitHub Pages direkt från terminalen.</motivering>
+  </record>
 </decision_ledger>
