@@ -149,9 +149,15 @@ class SquishyHuntApp {
   }
 
   // Fetch hunts.json for active/coming_soon status updates
-  async checkForNewHunts() {
+  async checkForNewHunts(force = false) {
+    const now = Date.now();
+    if (!force && this._lastHuntCheck && (now - this._lastHuntCheck < 30000)) {
+      return;
+    }
+    this._lastHuntCheck = now;
+
     try {
-      const response = await fetch(`hunts.json?t=${Date.now()}`);
+      const response = await fetch(`hunts.json?t=${now}`);
       if (response.ok) {
         const data = await response.json();
         this.huntsData = data.hunts || [];
@@ -174,15 +180,16 @@ class SquishyHuntApp {
     this.huntsData.forEach(hunt => {
       const card = document.createElement('div');
       const isActive = hunt.status === 'active';
-      card.className = `hunt-card ${isActive ? 'active' : 'coming-soon'}`;
+      const isSelected = hunt.id === this.currentHuntId;
+      card.className = `hunt-card ${isActive ? 'active' : 'coming-soon'} ${isSelected ? 'selected' : ''}`;
 
       card.innerHTML = `
         <div class="hunt-card-info">
-          <h4>${hunt.title}</h4>
+          <h4>${hunt.title} ${isSelected ? '✓' : ''}</h4>
           <p>${hunt.subtitle}</p>
         </div>
-        <span class="hunt-card-status ${isActive ? 'active' : 'soon'}">
-          ${isActive ? 'AKTIV 🚀' : 'KOMMER SNART 🔒'}
+        <span class="hunt-card-status ${isActive ? (isSelected ? 'selected' : 'active') : 'soon'}">
+          ${isActive ? (isSelected ? 'VALD 🎯' : 'AKTIV 🚀') : 'KOMMER SNART 🔒'}
         </span>
       `;
 

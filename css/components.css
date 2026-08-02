@@ -156,8 +156,14 @@
 }
 
 .hunt-card.active {
+  border-color: rgba(0, 242, 254, 0.4);
+  background: rgba(0, 242, 254, 0.04);
+}
+
+.hunt-card.selected {
   border-color: var(--accent-cyan);
-  background: rgba(0, 242, 254, 0.08);
+  background: rgba(0, 242, 254, 0.15);
+  box-shadow: 0 0 12px rgba(0, 242, 254, 0.25);
 }
 
 .hunt-card.coming-soon {
@@ -183,7 +189,8 @@
   border-radius: 10px;
 }
 
-.hunt-card-status.active { background: rgba(0, 242, 254, 0.2); color: var(--accent-cyan); }
+.hunt-card-status.active { background: rgba(0, 242, 254, 0.15); color: var(--text-muted); }
+.hunt-card-status.selected { background: rgba(0, 242, 254, 0.3); color: var(--accent-cyan); box-shadow: 0 0 8px rgba(0, 242, 254, 0.3); }
 .hunt-card-status.soon { background: rgba(255, 255, 255, 0.1); color: var(--text-muted); }
 
 /* Game View Header & Progress */
