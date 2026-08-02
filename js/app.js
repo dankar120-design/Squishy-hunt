@@ -8,10 +8,26 @@ class SquishyHuntApp {
     this.currentLevelIndex = 0; // 0-indexed
     this.progress = { currentLevel: 1, unlockedLevels: [], completed: false };
 
+    const urlParams = new URLSearchParams(window.location.search);
+    this.isPreviewMode = urlParams.has('test') || urlParams.has('milf') || urlParams.has('preview');
+    if (this.isPreviewMode) {
+      this.setupPreviewModeBanner();
+    }
+
     this.initDOM();
     this.bindEvents();
     this.loadState();
     this.checkForNewHunts();
+  }
+
+  setupPreviewModeBanner() {
+    if (document.getElementById('milf-preview-banner')) return;
+    const banner = document.createElement('div');
+    banner.id = 'milf-preview-banner';
+    banner.innerHTML = '✨ MILF PREVIEW MODE — FACIT AKTIVERAT 👁️';
+    banner.style.cssText = 'position: fixed; top: 0; left: 0; right: 0; background: linear-gradient(90deg, #ff007f, #7928ca); color: white; text-align: center; font-size: 0.75rem; font-weight: 800; padding: 6px 10px; z-index: 99999; box-shadow: 0 2px 10px rgba(0,0,0,0.5); letter-spacing: 1px;';
+    document.body.appendChild(banner);
+    document.body.style.paddingTop = '28px';
   }
 
   initDOM() {
@@ -245,7 +261,12 @@ class SquishyHuntApp {
     this.currentRarityBadge.textContent = currentData.rarity.toUpperCase();
     this.currentRarityBadge.className = `badge-rarity ${currentData.rarity}`;
     this.currentLevelTitle.textContent = currentData.title;
-    this.riddleText.textContent = currentData.riddle;
+
+    if (this.isPreviewMode) {
+      this.riddleText.innerHTML = `${currentData.riddle}<br><br><div style="background: rgba(255, 215, 0, 0.15); border: 1px dashed #ffd700; padding: 10px; border-radius: 10px; font-weight: bold; color: #ffd700; font-size: 0.9rem; text-align: center;">🔑 FACIT-KOD: <span style="font-size: 1.1rem; letter-spacing: 2px; color: #ffffff; text-shadow: 0 0 8px #ffd700;">${currentData.code}</span></div>`;
+    } else {
+      this.riddleText.textContent = currentData.riddle;
+    }
 
     // Reset Input
     this.codeInput.value = '';
