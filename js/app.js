@@ -258,7 +258,7 @@ class SquishyHuntApp {
   }
 
   verifyCode() {
-    const entered = this.codeInput.value.trim().toUpperCase();
+    const entered = this.codeInput.value.replace(/\s+/g, '').toUpperCase();
     const huntData = GAME_DATA[this.currentHuntId];
     if (!huntData) return;
 
