@@ -1,0 +1,18 @@
+{
+  "hunts": [
+    {
+      "id": "hunt_1",
+      "title": "Squishie Hunt: Vecka 32",
+      "subtitle": "5 Hemliga Gömställen i Huset",
+      "status": "active",
+      "levelsCount": 5
+    },
+    {
+      "id": "hunt_2",
+      "title": "Squishie Hunt: Slutjakten",
+      "subtitle": "Jordgubbs-Mysteriet",
+      "status": "coming_soon",
+      "levelsCount": 2
+    }
+  ]
+}

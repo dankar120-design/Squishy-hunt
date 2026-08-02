@@ -1,0 +1,118 @@
+/* MAIN.CSS - Design System, Colors, Resets & Base Layout */
+
+:root {
+  /* Color Palette - Vibrant Dark Mode with Neon TikTok/YouTube Vibe */
+  --bg-dark: #0d0e15;
+  --bg-card: rgba(22, 25, 40, 0.75);
+  --bg-card-border: rgba(255, 255, 255, 0.12);
+  --text-main: #ffffff;
+  --text-muted: #a0a5c0;
+  
+  /* Brand Accents */
+  --primary-pink: #ff2a85;
+  --primary-pink-glow: rgba(255, 42, 133, 0.4);
+  --secondary-purple: #8a2be2;
+  --accent-cyan: #00f2fe;
+  --accent-yellow: #ffd700;
+  
+  /* Rarity Colors */
+  --rarity-common: #2ecc71;
+  --rarity-rare: #3498db;
+  --rarity-epic: #9b59b6;
+  --rarity-legendary: #f1c40f;
+
+  /* Typography */
+  --font-heading: 'Luckiest Guy', cursive, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Transitions & Shadows */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-glow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* CSS Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Dynamic Animated Background Overlay */
+.bg-gradient-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at 20% 20%, rgba(255, 42, 133, 0.15) 0%, transparent 45%),
+              radial-gradient(circle at 80% 80%, rgba(0, 242, 254, 0.15) 0%, transparent 45%),
+              radial-gradient(circle at 50% 50%, rgba(138, 43, 226, 0.1) 0%, transparent 60%);
+  z-index: -2;
+  pointer-events: none;
+}
+
+.bg-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* App Main Layout Container */
+#app {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 16px 16px 32px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+/* View State Management */
+.view {
+  display: none;
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition: opacity var(--transition-normal), transform var(--transition-normal);
+}
+
+.view.active {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Glassmorphism Card Utility */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--bg-card-border);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: var(--shadow-glow);
+}

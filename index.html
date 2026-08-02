@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Squishie Hunt 2026 - YouTube Mystery Unboxing</title>
+
+  <!-- Google Fonts: Luckiest Guy & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Luckiest+Guy&display=swap" rel="stylesheet">
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- Dynamic Background Particles & Vignette -->
+  <div class="bg-gradient-overlay"></div>
+  <div class="bg-particles" id="bg-particles"></div>
+
+  <!-- MAIN APP CONTAINER -->
+  <main id="app">
+
+    <!-- 1. LOBBY VIEW -->
+    <section id="lobby-view" class="view active">
+      <div class="glass-card lobby-card">
+        <div class="badge-trending">🔥 YOUTUBE TREND 2026</div>
+        <h1 class="main-title">SQUISHIE HUNT</h1>
+        <p class="subtitle">UNBOXING MYSTERY CHALLENGE</p>
+
+        <!-- Team Setup -->
+        <div class="team-setup-box">
+          <label for="team-name-input" class="input-label">VÄLJ LAGNAMN:</label>
+          <div class="team-input-wrapper">
+            <span class="team-icon">🏆</span>
+            <input type="text" id="team-name-input" class="team-input" value="Squishy Squad" maxlength="20" placeholder="Skriv lagnamn...">
+          </div>
+        </div>
+
+        <!-- Hunt List Container (Injected by JS from hunts.json) -->
+        <div id="hunts-list" class="hunts-list-container">
+          <!-- Injected via app.js -->
+        </div>
+
+        <button id="btn-start-hunt" class="btn-primary pulse">
+          <span>STARTA JAKTEN 🚀</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. GAME VIEW -->
+    <section id="game-view" class="view">
+      <!-- Game Top Status Bar -->
+      <header class="game-header glass-card">
+        <div class="header-team">
+          <span class="icon">👥</span>
+          <span id="display-team-name" class="team-name-text">Squishy Squad</span>
+        </div>
+        <div class="header-progress">
+          <span id="level-counter" class="level-text">NIVÅ 1 / 5</span>
+          <div class="progress-track">
+            <div id="progress-bar-fill" class="progress-fill" style="width: 20%;"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Active Level Challenge Card -->
+      <div class="glass-card challenge-card">
+        <div class="level-badge-header">
+          <span id="current-rarity-badge" class="badge-rarity common">COMMON</span>
+          <span id="current-level-title" class="level-title-text">NIVÅ 1: GÖMSTÄLLE #1</span>
+        </div>
+
+        <!-- Riddle Box -->
+        <div class="riddle-box">
+          <div class="riddle-icon">🕵️‍♂️</div>
+          <p id="riddle-text" class="riddle-text">Laddar gåta...</p>
+        </div>
+
+        <!-- Code Input Section -->
+        <form id="code-form" class="code-form" autocomplete="off" onsubmit="return false;">
+          <div class="input-group">
+            <input type="text" id="code-input" class="code-input" placeholder="KOD..." maxlength="12" spellcheck="false" autocomplete="off">
+            <button type="submit" id="btn-submit-code" class="btn-submit">
+              <span>LÅS UPP 🔓</span>
+            </button>
+          </div>
+          <p id="error-message" class="error-text hidden">❌ Fel kod! Leta vidare i huset...</p>
+        </form>
+      </div>
+
+      <!-- Unlocked Squishies Gallery Grid -->
+      <div class="gallery-section">
+        <h3 class="gallery-title">DIN SQUISHY-SAMLING</h3>
+        <div id="squishy-gallery" class="squishy-grid">
+          <!-- Dynamically generated slots -->
+        </div>
+      </div>
+
+      <!-- Reset Progress Link in Footer -->
+      <footer class="game-footer">
+        <button id="btn-reset-game" class="btn-reset">Börja om jakten 🔄</button>
+      </footer>
+    </section>
+
+    <!-- 3. UNBOXING MODAL -->
+    <div id="unboxing-modal" class="modal-overlay hidden">
+      <div class="glass-card modal-card">
+        <h2 id="modal-title" class="modal-header-title">MYSTERY UNBOXING!</h2>
+        
+        <!-- Interactive Crate / Box -->
+        <div id="crate-wrapper" class="crate-wrapper shake-animation">
+          <div class="crate-glow-effect"></div>
+          <div id="crate-icon-display" class="crate-emoji">📦</div>
+        </div>
+
+        <!-- Revealed Item Info (Hidden until opened) -->
+        <div id="item-reveal-box" class="item-reveal-container hidden">
+          <div id="reveal-rarity" class="badge-rarity rare">RARE</div>
+          <div id="reveal-emoji" class="reveal-emoji">🍌</div>
+          <h3 id="reveal-name" class="reveal-name">Tobar Squishy Banana</h3>
+          <p id="reveal-desc" class="reveal-desc">Du hittade 2 st super-squishy bananer!</p>
+        </div>
+
+        <button id="btn-modal-continue" class="btn-primary hidden">
+          <span>NÄSTA LEDTRÅD ➡️</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4. VICTORY VIEW -->
+    <section id="victory-view" class="view">
+      <div class="glass-card victory-card">
+        <div class="victory-crown">🏆</div>
+        <h1 class="victory-title">VICTORY ROYALE!</h1>
+        <p class="victory-subtitle">SQUISHIE HUNT BESTIGEN!</p>
+
+        <div class="victory-stats-box">
+          <div class="stat-item">
+            <span class="stat-label">LAG</span>
+            <span id="victory-team-name" class="stat-val">Squishy Squad</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">SQUISHIES HITTADE</span>
+            <span id="victory-count" class="stat-val">5 / 5</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">STATUS</span>
+            <span class="stat-val highlight">YOUTUBE CERTIFIED 🥇</span>
+          </div>
+        </div>
+
+        <div class="victory-message-box">
+          <p>Grattis! Ni har hittat alla gömda squishies för denna jakt! Samla ihop dem och njut! 🥳🎉</p>
+        </div>
+
+        <button id="btn-replay-game" class="btn-primary">
+          <span>TILL LOBBYN 🏠</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JavaScript Modules -->
+  <script src="js/game-data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
