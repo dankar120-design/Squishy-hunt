@@ -28,9 +28,15 @@
     <beslut>Förbättrat flödet vid vinst och dynamisk knapptext i unboxing-modalen.</beslut>
     <kärna>Lagt till 'Spela om denna jakt' på Victory-skärmen samt dynamisk knapptext ('VISA SEGERN 🏆' på sista nivån).</kärna>
     <motivering>Eliminerar risken att fastna på segerskärmen utan möjlighet att nollställa för ett nytt lag.</motivering>
+  </record>
   <record id="007" kategori="UX & Prestanda">
     <beslut>Lagt till 30s throttle för visibilitychange-fetchar samt visuell markering (.selected) i jaktlistan.</beslut>
     <kärna>Förhindrar rate-limiting/DDoS mot GitHub Pages vid skärmlåsningar och ger tydlig feedback om vald jakt när fler jakter är aktiva.</kärna>
     <motivering>Löstes som svar på Granska 2.0 för att säkra stabil drift på iOS Safari och god användarupplevelse inför Del 2.</motivering>
+  </record>
+  <record id="008" kategori="Funktion & Test">
+    <beslut>Implementerat MILF Preview Mode / Test Mode aktiverat via URL-parameter (?milf=true / ?test=true).</beslut>
+    <kärna>Rendrerar en rosa topp-banner och visar facit-kod direkt under varje gåta i spelet.</kärna>
+    <motivering>Gör att mamman/föräldrar enkelt kan inspektera och provspela alla gåtor och koder utan att behöva leta runt i huset.</motivering>
   </record>
 </decision_ledger>
