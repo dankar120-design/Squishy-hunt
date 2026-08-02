@@ -54,6 +54,7 @@ class SquishyHuntApp {
     this.btnStartHunt = document.getElementById('btn-start-hunt');
     this.btnResetGame = document.getElementById('btn-reset-game');
     this.btnReplayGame = document.getElementById('btn-replay-game');
+    this.btnResetFromVictory = document.getElementById('btn-reset-from-victory');
   }
 
   bindEvents() {
@@ -94,6 +95,15 @@ class SquishyHuntApp {
       soundSynth.playSquish();
       this.switchView('lobby-view');
     });
+
+    if (this.btnResetFromVictory) {
+      this.btnResetFromVictory.addEventListener('click', () => {
+        if (confirm('Vill du nollställa jakten så att ett nytt lag kan spela?')) {
+          this.resetCurrentHunt();
+          this.switchView('game-view');
+        }
+      });
+    }
 
     // Safari & Mobile Visibility Lifecycle (Auto-check git commits on tab focus)
     document.addEventListener('visibilitychange', () => {
@@ -304,6 +314,13 @@ class SquishyHuntApp {
       this.revealEmoji.textContent = levelData.itemEmoji;
       this.revealName.textContent = levelData.itemName;
       this.revealDesc.textContent = levelData.description;
+
+      const huntData = GAME_DATA[this.currentHuntId];
+      const isFinal = huntData && this.currentLevelIndex === huntData.levels.length - 1;
+      const btnSpan = this.btnModalContinue.querySelector('span');
+      if (btnSpan) {
+        btnSpan.textContent = isFinal ? 'VISA SEGERN 🏆' : 'NÄSTA LEDTRÅD ➡️';
+      }
 
       soundSynth.playSuccess();
 
