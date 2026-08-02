@@ -1,4 +1,4 @@
-﻿<decision_ledger>
+<decision_ledger>
   <record id="001" kategori="Arkitektur">
     <beslut>Bygg Squishie Hunt som en Vanilla HTML5/CSS3/ES6 JS-app på GitHub Pages i repot dankar120-design/Squishy-hunt.</beslut>
     <kärna>Kompakt, lättviktig, 0ms laddningstid och 100% mobilanpassad utan tunga ramverk.</kärna>
@@ -23,5 +23,10 @@
     <beslut>Löst CDN render-blocking, whitespace-validering och saknad CSS klass.</beslut>
     <kärna>Lagt till defer i script-tagg, bytt .trim() till .replace(/\s+/g, '') i valideringen, samt fixat .shake-animation.</kärna>
     <motivering>Löstes som svar på granskning via den fientliga revisionen, för att öka mobil robusthet för barn.</motivering>
+  </record>
+  <record id="006" kategori="UX & Polering">
+    <beslut>Förbättrat flödet vid vinst och dynamisk knapptext i unboxing-modalen.</beslut>
+    <kärna>Lagt till 'Spela om denna jakt' på Victory-skärmen samt dynamisk knapptext ('VISA SEGERN 🏆' på sista nivån).</kärna>
+    <motivering>Eliminerar risken att fastna på segerskärmen utan möjlighet att nollställa för ett nytt lag.</motivering>
   </record>
 </decision_ledger>
