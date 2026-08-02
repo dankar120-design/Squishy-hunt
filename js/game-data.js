@@ -60,8 +60,8 @@ const GAME_DATA = {
         rarity: "epic",
         code: "SMÖR",
         location: "I frysen, bland glassarna",
-        riddle: "Där det är iskallt som på Nordpolen, gömd bland alla goda glassar... 🍦❄️",
-        description: "EPIC FIND! Du hittade båda smör-pinnarna!"
+        riddle: "Där det är iskallt som på Nordpolen, gömda bland alla goda glassar... 🍦❄️",
+        description: "EPIC FIND! Du hittade båda smörpinnarna!"
       }
     ]
   }
