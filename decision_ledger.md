@@ -1,4 +1,4 @@
-<decision_ledger>
+﻿<decision_ledger>
   <record id="001" kategori="Arkitektur">
     <beslut>Bygg Squishie Hunt som en Vanilla HTML5/CSS3/ES6 JS-app på GitHub Pages i repot dankar120-design/Squishy-hunt.</beslut>
     <kärna>Kompakt, lättviktig, 0ms laddningstid och 100% mobilanpassad utan tunga ramverk.</kärna>
@@ -18,5 +18,10 @@
     <beslut>Git repo initierat och pushad till main på GitHub (https://github.com/dankar120-design/Squishy-hunt.git).</beslut>
     <kärna>Initierat git, skapat main-branch, kopplat remote origin och pushat alla källkodsfiler.</kärna>
     <motivering>Automatiserar publiceringen till GitHub Pages direkt från terminalen.</motivering>
+  </record>
+  <record id="005" kategori="Bugfix">
+    <beslut>Löst CDN render-blocking, whitespace-validering och saknad CSS klass.</beslut>
+    <kärna>Lagt till defer i script-tagg, bytt .trim() till .replace(/\s+/g, '') i valideringen, samt fixat .shake-animation.</kärna>
+    <motivering>Löstes som svar på granskning via den fientliga revisionen, för att öka mobil robusthet för barn.</motivering>
   </record>
 </decision_ledger>
